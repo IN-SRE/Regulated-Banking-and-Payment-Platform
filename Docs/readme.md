@@ -9,7 +9,7 @@ Built for a global bank running payment workloads on AWS, where regulators deman
 | Over-privileged access | Least privilege, no static credentials | OIDC roles, cross-account assume-role |
 | Leaked or stale secrets | Central secrets management, rotation | Vault, Secrets Manager |
 | Payment data exposure | Network segmentation, encryption | VPC per env, endpoints, KMS |
-| Audit and GDPR evidence | Immutable logs, policy-as-code, eu-central-1 only | CloudTrail, Config, OPA |
+| Audit and GDPR evidence | Immutable logs, policy-as-code, us-east-1 only | CloudTrail, Config, OPA |
 | Manual change and drift | Git as the only change path, drift detection | PR gates, daily drift run |
 | Outage or data loss | Defined recovery targets (RTO 1h, RPO 15 min) | AWS Backup, Terraform rebuild |
 
@@ -60,7 +60,7 @@ Built for a global bank running payment workloads on AWS, where regulators deman
 **Encryption, State & CI/CD Gates**
 * **Encryption at Rest:** RDS and EBS volumes use AWS-managed keys today, with customer-managed KMS keys scoped for production.
 * **Native S3 State Locking & Drift Alerts:** State is stored in a versioned S3 bucket using native lockfiles (use_lockfile = true on Terraform 1.13.5). Scheduled drift checks publish to SNS (terraform-drift-alerts-Dev).
-* **PR Plan & `tfsec` Gates:** Every PR runs terraform plan and tfsec scans, with results reported in the PR review. Hard merge-blocking is deferred, because branch protection on private repos requires a paid GitHub tier.
+* **PR Plan & `trivy` Gates:** Every PR runs terraform plan and trivy scans, with results reported in the PR review. Hard merge-blocking is deferred, because branch protection on private repos requires a paid GitHub tier.
 
 
 
